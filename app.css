@@ -1,0 +1,350 @@
+body {
+    background-color: whitesmoke;
+    font-family: 'Poppins', sans-serif;
+}
+
+h1 {
+    color: rgb(0, 0, 0);
+    font-family: 'Stone Sans', sans-serif;
+    background-color: #c8d8df;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+#todo-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+/* checkbox */
+#todo-list li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #8AACBA;
+    cursor: pointer;
+}
+
+/* texte */ 
+#todo-list li span {
+    flex: 1;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* delete button */
+#todo-list button {
+    border: none;
+    background-color: #8AACBA;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+#todo-list button:hover {
+    opacity: 0.8;
+}
+
+#todo-list li:hover {
+    transform: translateY(-2px);
+}
+
+#todo-list p {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 22px;
+    color: #6b8796;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.empty-icon {
+    display: block;
+    text-align: center;
+    font-size: 40px;
+    color: #8AACBA;
+    margin-top: 30px;
+}
+
+#task-counter {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 15px;
+    color: #4f6f7f;
+}
+
+#clear-completed {
+    background-color: #C8D6DE;
+    color: white;
+    font-size: 15px;
+    border-radius: 10px;
+    border: none;
+    padding: 8px 14px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.progress-container {
+    margin: 15px 0 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #4f6f7f;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background-color: #e6eef2;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background-color: #8AACBA;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+#theme-toggle {
+    float: right;
+    border: none;
+    background-color: #C8D6DE;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    font-size: 24px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    line-height: 1;
+}
+
+body.dark-mode .container {
+    background-color: #2b3238;
+}
+
+body.dark-mode h1 {
+    background-color: #3d4b53;
+    color: white;
+}
+
+.dark-mode #todo-list li {
+    color: black;
+}
+
+.dark-mode {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.dark-mode .container {
+    background-color: #2b2b2b;
+}
+
+.dark-mode h1 {
+    background-color: #3a4f59;
+    color: white;
+}
+
+.dark-mode #todo-list li {
+    color: black
+}
+
+.dark-mode #task-counter,
+.dark-mode .progress-info {
+    color: #d6e6ee;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #e6eef2;
+    padding: 6px;
+    border-radius: 999px;
+    margin: 15px 0 25px;
+}
+
+.filter-buttons button {
+    border: none;
+    background-color: transparent;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #4f6f7f;
+    transition: background-color 0.3s ease;
+}
+
+.filter-buttons button:hover {
+    background-color: rgba(138, 172, 186, 0.25);
+}
+
+.filter-buttons .active-filter {
+    background-color: #8AACBA;
+    color: white;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.dark-mode .filter-buttons {
+    background-color: #3a4f59;
+}
+
+.dark-mode .filter-buttons button {
+    color: #d6e6ee;
+}
+
+.dark-mode .filter-buttons .active-filter {
+    background-color: #8AACBA;
+    color: white;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;   
+}
+
+#search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 14px;
+    background-color: #e6eef2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+#search-input:focus {
+    box-shadow: 0 0 0 3px rgba(138, 172, 186, 0.35);
+}
+
+.edit-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.edit-input:focus {
+    box-shadow: 0 0 0 3px rgba(138, 172, 186, 0.35);
+}
+
+.due-date {
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    color: #4f6f7f;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+}
+
+#due-date {
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 2px solid #8AACBA;
+    font-family: 'Poppins', sans-serif;
+    background-color: white;
+    color: #4f6f7f;
+    cursor: pointer;
+}
+
+#todo-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#todo-input,
+#priority-select,
+#due-date {
+
+    height: 42px;
+    border: none;
+    border-radius: 14px;
+    padding: 0 14px;
+    background-color: #e6eef2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #4f6f7f;
+    outline: none;
+}
+
+#todo-input {
+    flex: 1;
+    min-width: 180px;
+}
+
+#priority-select,
+#due-date {
+    cursor: pointer;
+}
+
+#todo-form button {
+
+    height: 42px;
+    border: none;
+    border-radius: 14px;
+    padding: 0 18px;
+    background-color: #8AACBA;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#todo-form button:hover {
+    opacity: 0.85;
+}
+
+.overdue-badge {
+    font-size: 12px;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background-color: #ff5c5c;
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+    font-weight: 600;
+}
